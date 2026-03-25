@@ -1,0 +1,21 @@
+---
+description: Kotlin mobile rules with SOLID KISS and TDD
+alwaysApply: false
+---
+
+# Kotlin Tech Stack
+
+## Methodology Baseline
+- Enforce SOLID in use-cases, repositories, view models, and platform modules.
+- Keep implementations KISS with explicit lifecycle-aware behavior.
+- Apply TDD for business rules, state reducers, and data mappers.
+
+## Architecture Rules
+- Isolate Android/framework concerns from domain and application logic.
+- Use interfaces and dependency injection for external resources.
+- Map transport/database DTOs into internal domain models at boundaries.
+
+## Quality Rules
+- Use structured concurrency and cancellation-aware flows.
+- Keep state management deterministic and observable.
+- Test success, error, and recovery paths for critical user journeys.

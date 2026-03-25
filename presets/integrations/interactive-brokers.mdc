@@ -1,0 +1,35 @@
+---
+description: Integration rules for Interactive Brokers REST and TWS APIs
+alwaysApply: false
+---
+
+# Interactive Brokers (IBKR) Integration
+
+## Mandatory Boundary Rule
+- Integrate IBKR through an Anti-Corruption Layer (ACL) adapter boundary.
+- Keep IBKR-specific contracts and enums outside the core trading domain.
+
+## Resilience and Rate Limits
+- Enforce rate-limit aware clients with bounded retries and jittered backoff.
+- Use circuit breakers around IBKR network operations to prevent cascading failures.
+- Classify retryable vs non-retryable IBKR errors explicitly.
+
+## Order State Handling
+- Treat order lifecycle as asynchronous and event-driven.
+- Poll order status asynchronously when push updates are unavailable or incomplete.
+- Persist every order-state transition with timestamp and source for auditability.
+
+## Precision and Fractional Shares
+- Use strict decimal arithmetic for price, quantity, commissions, and PnL.
+- Support fractional share quantities where instrument/account permits.
+- Validate lot size, min increment, and exchange constraints before submission.
+
+## Reconciliation and Consistency
+- Reconcile IBKR executions, positions, and balances against internal projections.
+- Use idempotent processing keys for fills/executions to prevent duplicates.
+- Maintain deterministic mapping from external order IDs to internal canonical IDs.
+
+## Prohibited Patterns
+- No floating-point math in trading calculations.
+- No synchronous assumptions about final order state after placement.
+- No direct IBKR DTO usage in core business rules.

@@ -1,0 +1,30 @@
+---
+description: Domain rules for fintech banking accounts and money movement
+alwaysApply: false
+---
+
+# Fintech Banking Domain
+
+## Core Rule
+- Model accounts, balances, transactions, counterparties, and ledger movements explicitly.
+- Separate available balance from current balance and pending authorization effects.
+
+## Money Movement Rules
+- Use double-entry ledger principles for internal transfers.
+- Enforce idempotency on transfers, payouts, and ACH-like initiation requests.
+- Track transaction lifecycle states (initiated, pending, posted, failed, reversed).
+
+## Data and Reconciliation Rules
+- Normalize transaction categories and merchant details to internal taxonomy.
+- Reconcile external statements/events against internal ledger periodically.
+- Keep immutable transaction history; corrections occur via compensating entries.
+
+## Security and Compliance Rules
+- Mask sensitive banking identifiers and avoid logging raw account numbers/tokens.
+- Enforce least-privilege access to payment initiation and settlement operations.
+- Preserve audit evidence for user consent and payment authorization flows.
+
+## Prohibited Patterns
+- No mutable overwrite of historical posted transactions.
+- No business logic based on raw external provider categories only.
+- No direct use of external DTOs in domain services.

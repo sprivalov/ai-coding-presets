@@ -1,0 +1,21 @@
+---
+description: Swift mobile rules with SOLID KISS and TDD
+alwaysApply: false
+---
+
+# Swift Tech Stack
+
+## Methodology Baseline
+- Apply SOLID across view models, coordinators, services, and data layers.
+- Keep code KISS with clear ownership and minimal indirection.
+- Use TDD for domain logic, view model behavior, and networking adapters.
+
+## Architecture Rules
+- Separate UI, presentation, domain, and data concerns.
+- Define protocol-based abstractions for services and platform dependencies.
+- Keep networking and persistence models mapped away from core domain types.
+
+## Quality Rules
+- Ensure concurrency safety with structured async patterns.
+- Keep state transitions explicit and testable.
+- Add tests for offline/error states and retry behavior.

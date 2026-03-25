@@ -1,0 +1,36 @@
+---
+description: Integration rules for Plaid and MX banking APIs
+alwaysApply: false
+---
+
+# Plaid and MX Banking Integration
+
+## Mandatory Boundary Rule
+- Enforce the Anti-Corruption Layer (ACL) for all Plaid/MX interactions.
+- Never leak Plaid/MX request or response models into core domain.
+- Map vendor DTOs to internal domain entities and value objects before domain use.
+
+## Token and Credential Flow Rules
+- Handle public-to-access token exchange in integration adapters only.
+- Store and rotate access tokens securely; never log secrets.
+- Isolate vendor item/account identifiers behind internal canonical IDs.
+
+## Webhook Handling Rules
+- Ingest webhooks idempotently with event deduplication keys.
+- Handle `ITEM_LOGIN_REQUIRED` by marking institution linkage as re-auth required and halting dependent sync jobs.
+- Queue webhook processing and persist processing state for retries and replay.
+
+## Transaction and Category Normalization
+- Map vendor categories and merchant metadata to normalized internal taxonomy.
+- Preserve original vendor category as metadata only for traceability.
+- Track pending vs posted transaction transitions with deterministic reconciliation.
+
+## Resilience and Error Semantics
+- Convert vendor error codes to internal error taxonomy.
+- Apply retries with backoff for transient failures; do not retry auth/validation failures.
+- Emit audit and operational telemetry for token exchange, sync, and webhook handling.
+
+## Prohibited Patterns
+- No direct use of Plaid/MX JSON structures in domain services.
+- No business decisions based solely on vendor-specific category names.
+- No synchronous webhook side effects without durable state recording.

@@ -1,0 +1,21 @@
+---
+description: Python backend rules with SOLID KISS and TDD
+alwaysApply: false
+---
+
+# Python Tech Stack
+
+## Methodology Baseline
+- Use SOLID to structure modules, services, and adapters.
+- Favor KISS with readable functions and explicit data flow.
+- Apply TDD to domain logic, integrations, and regressions.
+
+## Architecture Rules
+- Keep framework concerns at the boundary and domain logic framework-agnostic.
+- Use dependency injection patterns (constructor/factory) for external services.
+- Define clear schemas/contracts for inbound and outbound data.
+
+## Quality Rules
+- Enforce type hints on public APIs and critical logic paths.
+- Keep side effects isolated and mockable in tests.
+- Cover happy path, edge cases, and failure modes in automated tests.

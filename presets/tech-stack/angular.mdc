@@ -1,0 +1,21 @@
+---
+description: Angular engineering rules with SOLID KISS and TDD
+alwaysApply: false
+---
+
+# Angular Tech Stack
+
+## Methodology Baseline
+- Enforce SOLID in services, components, and module boundaries.
+- Keep solutions KISS with focused modules and explicit responsibilities.
+- Practice TDD for services, guards, and complex component behavior.
+
+## Architecture Rules
+- Keep business logic in services, not templates.
+- Use dependency injection for abstractions and testability.
+- Prefer strongly typed models and reactive patterns for state and data flow.
+
+## Quality Rules
+- Keep components small and template logic simple.
+- Isolate side effects in dedicated services/facades.
+- Validate error and loading paths in unit and integration tests.

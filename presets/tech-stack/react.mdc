@@ -1,0 +1,21 @@
+---
+description: React engineering rules with SOLID KISS and TDD
+alwaysApply: false
+---
+
+# React Tech Stack
+
+## Methodology Baseline
+- Apply SOLID principles in component and service design.
+- Keep implementations KISS: small components, clear props, minimal abstraction.
+- Use TDD for critical UI logic, hooks, and state transitions.
+
+## Architecture Rules
+- Separate presentational components from data-fetching/container concerns.
+- Encapsulate reusable side effects and stateful behavior in custom hooks.
+- Use typed contracts for props, events, and API boundaries.
+
+## Quality Rules
+- Prefer deterministic rendering and explicit loading/error states.
+- Avoid prop drilling via context only when composition is insufficient.
+- Test behavior over implementation details.

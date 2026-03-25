@@ -1,0 +1,39 @@
+---
+description: Enforce strict Ports and Adapters boundaries
+alwaysApply: false
+---
+
+# Hexagonal Clean Architecture
+
+## Core Rule
+- Model the system with `domain` at the center and adapters at the edge.
+- The core domain must contain business entities, value objects, domain services, and invariants.
+- The core domain has no external dependencies.
+
+## Dependency Inversion Requirements
+- Domain code must not import frameworks, SDKs, databases, HTTP clients, queues, or vendor packages.
+- Define ports (interfaces) in the application/domain boundary.
+- Implement adapters in infrastructure layers only.
+- Application services depend on ports, not concrete adapters.
+
+## Boundary Rules
+- Inbound adapters translate transport concerns (HTTP, gRPC, CLI, messaging) into use-case inputs.
+- Outbound adapters translate domain port calls into external system calls.
+- DTOs from transport/infrastructure layers must be mapped before crossing into core domain.
+
+## Allowed Dependency Direction
+- `domain` -> (none)
+- `application/use-cases` -> `domain`
+- `adapters` -> `application/use-cases` + `domain` contracts
+- `infrastructure/framework` -> `adapters`
+
+## Prohibited Patterns
+- No ORM entities in domain.
+- No controller/request objects in domain.
+- No direct repository/SDK/database calls in use-case logic.
+- No cross-adapter coupling.
+
+## Verification Checklist
+- Can domain unit tests run without network, database, or framework bootstrapping?
+- Can adapters be swapped without changing domain behavior?
+- Are all external dependencies confined to adapter implementations?

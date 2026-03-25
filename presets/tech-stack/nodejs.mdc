@@ -1,0 +1,21 @@
+---
+description: Node.js backend rules with SOLID KISS and TDD
+alwaysApply: false
+---
+
+# Node.js Tech Stack
+
+## Methodology Baseline
+- Enforce SOLID in service composition, modules, and adapters.
+- Keep implementations KISS with explicit async flows and small units.
+- Use TDD for core business logic and integration boundaries.
+
+## Architecture Rules
+- Separate transport, application logic, and infrastructure concerns.
+- Depend on interfaces/contracts for external systems and persistence.
+- Validate inputs at boundaries and map to internal models early.
+
+## Quality Rules
+- Use structured error handling and avoid unhandled promise paths.
+- Centralize retries/timeouts/resilience logic instead of duplicating per handler.
+- Maintain fast unit tests plus targeted integration tests per adapter.

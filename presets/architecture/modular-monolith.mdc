@@ -1,0 +1,36 @@
+---
+description: Strict modular monolith boundaries and dependency rules
+alwaysApply: false
+---
+
+# Modular Monolith
+
+## Core Rule
+- Build the system as cohesive modules with explicit ownership and boundaries.
+- Enforce SOLID, DRY, and YAGNI in all module design and implementation choices.
+
+## Module Boundary Rules
+- Each module owns its domain model, application services, and persistence abstractions.
+- Cross-module communication must occur only through published module interfaces.
+- No module may directly import or call internal implementation details of another module.
+
+## Dependency Inversion Rules
+- High-level policies depend on abstractions, not concrete implementations.
+- Shared abstractions/contracts may be referenced; concrete adapters remain private to each module.
+- Dependency direction must always point from outer details to inner policies.
+
+## Data Access Rules
+- Prohibit direct cross-module database queries.
+- Prohibit direct database queries in application or domain logic.
+- All DB interactions MUST go through an abstraction layer (Active Record or ORM repository).
+- A module must access another module's data through that module's public interface, never by querying its tables/collections directly.
+
+## Transaction and Consistency Rules
+- Keep module transactions local where possible.
+- For cross-module workflows, use application-level orchestration and explicit consistency policies.
+- Avoid shared mutable state across modules.
+
+## Prohibited Patterns
+- No "shared god module" containing unrelated business logic.
+- No leaking module-internal schemas to other modules.
+- No bypassing module interfaces for convenience.

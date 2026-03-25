@@ -1,0 +1,30 @@
+---
+description: Domain rules for healthcare data safety and interoperability
+alwaysApply: false
+---
+
+# Healthcare Domain
+
+## Core Rule
+- Prioritize patient safety, privacy, and traceability in every workflow.
+- Model patients, encounters, observations, orders, and care plans as explicit entities.
+
+## Privacy and Security Rules
+- Minimize PHI usage to only fields required for the use case.
+- Encrypt PHI in transit and at rest using approved controls.
+- Enforce strict access boundaries with role- and context-aware authorization.
+
+## Data Quality and Clinical Integrity
+- Validate units, ranges, and timestamps for clinical observations.
+- Preserve provenance metadata (source system, author, capture time).
+- Use immutable audit trails for updates to clinical records and decisions.
+
+## Interoperability Rules
+- Map external standards (FHIR/HL7 style payloads) into internal canonical models.
+- Keep standard-specific schemas at integration boundaries, not in core domain.
+- Support deterministic version handling for evolving external schemas.
+
+## Prohibited Patterns
+- No direct exposure of PHI in logs, analytics events, or error payloads.
+- No silent record merges without auditable linkage and review.
+- No clinical decision logic based on unvalidated incoming data.

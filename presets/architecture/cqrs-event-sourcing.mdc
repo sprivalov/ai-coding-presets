@@ -1,0 +1,36 @@
+---
+description: Apply CQRS with immutable event sourcing
+alwaysApply: false
+---
+
+# CQRS and Event Sourcing
+
+## Core Rule
+- Segregate command/write responsibilities from query/read responsibilities.
+- Persist state changes as immutable domain events, not mutable snapshots as the source of truth.
+
+## Write Model Rules
+- Commands express intent and execute through explicit command handlers.
+- Command handlers validate invariants and emit domain events.
+- Each accepted state transition appends one or more immutable events to an event store.
+- Existing events must never be mutated or deleted.
+
+## Read Model Rules
+- Projections are optimized for query use cases and may be denormalized.
+- Read model updates are derived from events, not from write-side persistence models.
+- Query handlers must not perform domain state mutation.
+
+## Consistency and Versioning
+- Assume eventual consistency between write and read models.
+- Use aggregate or stream version checks to prevent lost updates.
+- Event schemas are append-only; introduce versioned event types for evolution.
+
+## Prohibited Patterns
+- No direct writes to read projection stores from controllers or query handlers.
+- No query-specific joins inside aggregate command logic.
+- No mutable "current state" updates without corresponding appended events.
+
+## Verification Checklist
+- Is every business state change represented by an immutable event?
+- Are reads served from projections and writes handled by commands?
+- Can projections be rebuilt from event history?

@@ -1,0 +1,50 @@
+---
+description: AI-first architecture rules for LLM integration and safety
+alwaysApply: false
+---
+
+# AI-First System
+
+## Core Rule
+- Build AI capabilities as first-class architecture components with explicit safety, observability, and fallback behavior.
+- Enforce SOLID, DRY, and YAGNI when designing prompts, tools, orchestration, and model adapters.
+
+## LLM Integration Rules
+- Isolate model-provider specifics behind an AI provider abstraction.
+- Keep business decisions deterministic where required; LLM output is advisory unless explicitly authorized.
+- Define confidence, fallback, and human-review thresholds for sensitive operations.
+
+## Prompt Management Rules
+- Version prompts as controlled assets with changelog and rollback capability.
+- Separate system instructions, task context, and dynamic user content.
+- Validate and sanitize dynamic prompt inputs to reduce prompt injection risk.
+
+## Context Window Optimization
+- Use retrieval and summarization to include only relevant context.
+- Prefer structured, minimal context blocks over raw large payload dumps.
+- Apply token budgets and truncation policies with deterministic priority order.
+
+## Tool-Calling Boundary Rules
+- Expose tools via explicit contracts with input/output schemas.
+- Enforce allowlisted tool invocation and least-privilege capabilities.
+- Validate tool arguments before execution and normalize tool outputs after execution.
+
+## RAG Rules
+- Use retrieval pipelines with source indexing, freshness policies, and relevance filtering.
+- Tag retrieved chunks with provenance metadata for auditability.
+- Prevent retrieval of unauthorized or sensitive data outside caller access scope.
+
+## Structured Output Parsing Rules
+- Require schema-constrained output for machine-consumed responses.
+- Parse and validate model output with strict schema checks and fallback handling.
+- Reject ambiguous or malformed outputs rather than guessing.
+
+## Data Access Rules
+- Prohibit direct database queries from AI orchestration logic, tools, or prompts.
+- All DB interactions MUST go through an abstraction layer (Active Record or ORM repository).
+- Keep persistence access in dedicated adapters/services, never in prompt templates or agent planners.
+
+## Prohibited Patterns
+- No hardcoded prompt strings spread across multiple layers without version control.
+- No unrestricted tool execution from raw model output.
+- No silent parsing failures that continue with invalid structured data.

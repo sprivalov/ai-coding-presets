@@ -1,0 +1,41 @@
+---
+description: Event-driven microservices rules for consistency and reliability
+alwaysApply: false
+---
+
+# Event-Driven Microservices
+
+## Core Rule
+- Design services around asynchronous messaging and explicit bounded responsibilities.
+- Enforce SOLID, DRY, and YAGNI for service contracts, workflows, and message schemas.
+
+## Messaging Boundary Rules
+- Services communicate through events/commands over message channels, not direct internal calls.
+- Event contracts must be versioned and backward-compatible during migrations.
+- Consumers must treat messages as untrusted input and validate before processing.
+
+## Saga Pattern Rules
+- Use sagas for multi-step distributed workflows that cross service boundaries.
+- Define explicit compensating actions for each reversible step.
+- Persist saga state transitions and correlation identifiers for traceability.
+
+## Outbox Pattern Rules
+- Use an outbox to atomically persist state changes and pending integration events.
+- Publish events asynchronously from the outbox with retry and deduplication support.
+- Prevent dual-write race conditions between state persistence and message publication.
+
+## Eventual Consistency and Idempotency
+- Treat cross-service consistency as eventual by default.
+- Implement idempotent consumers and handlers with deduplication keys.
+- Design retry-safe operations that do not produce duplicate side effects.
+
+## Data Access Rules
+- Prohibit direct database queries across service boundaries.
+- Prohibit direct database queries in business/application logic.
+- All DB interactions MUST go through an abstraction layer (Active Record or ORM repository).
+- Access another service's data via events, queries, or public APIs, never by reading its persistence store.
+
+## Prohibited Patterns
+- No shared database as an integration mechanism between services.
+- No synchronous chains that emulate distributed monolith behavior.
+- No non-versioned event schema changes that break existing consumers.
